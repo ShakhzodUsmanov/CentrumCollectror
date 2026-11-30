@@ -1,0 +1,7 @@
+flask
+playwright
+openpyxl
+httpx
+apscheduler
+requests
+waitress

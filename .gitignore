@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+prices.db
+
+dist/
+build/
+
+frontend/node_modules/
+
+.claude/
+
+_debug_*
+
+# Cloudflare tunnel binary (40MB) + credentials — download separately, never commit
+cloudflared.exe
+.cloudflared/
+cloudflared-config.yml
+
+# graphify knowledge-graph output
+graphify-out/
+
+# Local launch scripts — machine-specific IPs and shared passwords, keep out of the repo
+start-lan.bat
+start-public.bat

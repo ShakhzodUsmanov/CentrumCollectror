@@ -1,0 +1,998 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #fafbfd;
+  --hover: #fafbff;
+  --border: #e6e9f0;
+  --text: #1a2233;
+  --text-muted: #6b7280;
+  --primary: #2f5fe0;
+  --primary-dark: #1f45b0;
+  --primary-soft: #eaf0ff;
+  --success: #16a06b;
+  --success-soft: #e6f7ef;
+  --danger: #d64545;
+  /* Flight-day row tints — cycled dynamically across whichever weekdays a
+     route actually flies (computed from the data, not fixed to Mon/Thu). */
+  --wd-1: #e8f1ff;
+  --wd-2: #fff6df;
+  --wd-3: #e8f8f0;
+  --wd-4: #f5ecff;
+  --glow: #eef3ff;
+  --seg-bg: #f6f7fb;
+  --badge-up-bg: #fdecec;
+  --badge-flat-bg: #f0f1f5;
+  --cell-empty: #b7bdca;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow: 0 1px 2px rgba(20, 30, 60, 0.04), 0 8px 24px rgba(20, 30, 60, 0.06);
+  /* Chart palette (light) — validated CVD-safe pair, see charts/chartTheme.js */
+  --series-out: #2f5fe0;
+  --series-in: #eb6834;
+  --series-out-opt: #93a9ef;
+  --series-in-opt: #f4b393;
+  --chart-up: #0ca30c;
+  --chart-down: #d03b3b;
+  --chart-flat: #898781;
+  --chart-grid: #eceef4;
+  --chart-axis: #9aa1af;
+  --chart-cursor: rgba(47, 95, 224, 0.06);
+  /* Russia tab: competitor airline series. Fixed slot order (never cycled);
+     Centrum wears --series-out. Validated as one sequence with it:
+     all six categorical checks pass on white, no contrast waivers. */
+  --series-comp-1: #eb6834;
+  --series-comp-2: #0d9488;
+  --series-comp-3: #4a3aa7;
+  --series-comp-4: #b88200;
+  --series-comp-5: #d4638f;
+  --series-comp-6: #008300;
+  --series-comp-7: #e34948;
+}
+
+/* Dark theme — selected steps for the dark surface (validated), not an auto-flip. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1424;
+  --surface: #171d31;
+  --surface-2: #1c2338;
+  --hover: #1e2540;
+  --border: #2a3350;
+  --text: #e8ecf5;
+  --text-muted: #9aa3b8;
+  --primary: #5b82f5;
+  --primary-dark: #7d9cff;
+  --primary-soft: rgba(91, 130, 245, 0.16);
+  --success: #2fc98a;
+  --success-soft: rgba(47, 201, 138, 0.14);
+  --danger: #f26d6d;
+  --wd-1: rgba(91, 130, 245, 0.13);
+  --wd-2: rgba(240, 180, 60, 0.13);
+  --wd-3: rgba(47, 201, 138, 0.13);
+  --wd-4: rgba(180, 130, 245, 0.16);
+  --glow: #141c38;
+  --seg-bg: #10162a;
+  --badge-up-bg: rgba(242, 109, 109, 0.16);
+  --badge-flat-bg: rgba(154, 163, 184, 0.16);
+  --cell-empty: #5a6377;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  /* Chart palette (dark) — #3987e5/#d95926 pass the validator on this surface */
+  --series-out: #3987e5;
+  --series-in: #d95926;
+  --series-out-opt: #7ba6ec;
+  --series-in-opt: #e8926b;
+  --chart-up: #2fc98a;
+  --chart-down: #f26d6d;
+  --chart-flat: #7a849c;
+  --chart-grid: #262e4a;
+  --chart-axis: #7a849c;
+  --chart-cursor: rgba(109, 143, 255, 0.1);
+  /* Russia tab competitor series — dark steps, validated against #171d31
+     (same slot order as light; Centrum wears --series-out). */
+  --series-comp-1: #d95926;
+  --series-comp-2: #14958a;
+  --series-comp-3: #8b7ff0;
+  --series-comp-4: #b8860f;
+  --series-comp-5: #d16a92;
+  --series-comp-6: #2f8f4f;
+  --series-comp-7: #ea5c5c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 400px at 10% -10%, var(--glow) 0%, transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  /* Wide, fluid layout: the transit itineraries table has 15 columns and must
+     fit without horizontal scrolling on desktop screens. 94vw keeps a slim
+     breathing margin on laptops; the cap stops lines getting absurd on
+     ultrawides. Cards, charts and tables all stretch with the container. */
+  max-width: min(94vw, 1840px);
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-icon {
+  font-size: 28px;
+  transform: rotate(-8deg);
+}
+
+.app-title h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Cards */
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 24px 28px 28px;
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.card-header-inline {
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.card-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Forms */
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-row-wrap .field {
+  min-width: 130px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-grow {
+  flex: 1;
+  min-width: 240px;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.field input,
+.field select {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Airport autocomplete */
+.airport-input {
+  position: relative;
+}
+
+.airport-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.airport-suggestions li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13.5px;
+}
+
+.airport-suggestions li:hover {
+  background: var(--primary-soft);
+}
+
+.suggestion-code {
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 34px;
+}
+
+.suggestion-city {
+  color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(47, 95, 224, 0.28);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(22, 160, 107, 0.25);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #0f8a5a;
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Progress */
+.progress-area {
+  margin-top: 18px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.progress-bar-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #6d8fff);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.log-box {
+  background: #12172a;
+  color: #8ef0a1;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+/* Table */
+.table-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.price-table {
+  /* min-width keeps narrow tables (7 cols) filling the card like before;
+     width:max-content lets wide tables (transit, 15 cols) grow past the
+     card and scroll horizontally instead of squeezing/clipping cells. */
+  min-width: 100%;
+  width: max-content;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.price-table thead th {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.price-table tbody td {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.leg-cell {
+  white-space: nowrap;
+}
+
+/* Two-line data cells: one-way compare (base + "opt $X" under it) and
+   departure dates (date + local departure time under it). */
+.ow-cell,
+.date-cell {
+  white-space: nowrap;
+}
+
+.ow-cell .ov-cities,
+.date-cell .ov-cities {
+  display: block;
+}
+
+.price-table tbody tr:hover {
+  background: var(--hover);
+}
+
+.row-wd-0 { background: var(--wd-1); }
+.row-wd-1 { background: var(--wd-2); }
+.row-wd-2 { background: var(--wd-3); }
+.row-wd-3 { background: var(--wd-4); }
+
+.day-cell {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.cell-price {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.cell-empty {
+  color: var(--cell-empty);
+  font-style: italic;
+}
+
+.legend {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+
+.legend-label {
+  font-weight: 600;
+}
+
+.legend-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.legend-wd-0 { background: var(--wd-1); }
+.legend-wd-1 { background: var(--wd-2); }
+.legend-wd-2 { background: var(--wd-3); }
+.legend-wd-3 { background: var(--wd-4); }
+
+/* Itinerary table filter bar (Connection days chips on top + period filter) */
+.table-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.chip-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip-off {
+  opacity: 0.3;
+}
+
+.filter-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.table-filters input[type='date'] {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-family: inherit;
+}
+
+.filter-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Misc */
+.error-text {
+  color: var(--danger);
+  font-size: 13.5px;
+  margin: 4px 0 0;
+}
+
+.meta-line {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0 0 4px;
+}
+
+/* ============================ Dashboard ============================ */
+
+/* Tab navigation */
+.tab-nav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Inactive tab content stays mounted (state-preserving) but out of the way. */
+.tab-hidden {
+  display: none;
+}
+
+.dashboard,
+.analytics,
+.live-search {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* KPI tiles */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.kpi-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kpi-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.kpi-trend {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.kpi-trend.up { color: var(--success); }
+.kpi-trend.down { color: var(--danger); }
+.kpi-trend.flat { color: var(--text-muted); }
+
+/* Movers */
+.movers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.movers-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.movers-title.up { color: var(--success); }
+.movers-title.down { color: var(--danger); }
+
+.movers-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.movers-none {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.mover-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.mover-row:hover {
+  border-color: var(--primary);
+  background: var(--hover);
+}
+
+.mover-route {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mover-codes {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.mover-cities {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mover-prices {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mover-old { color: var(--text-muted); text-decoration: line-through; }
+.mover-arrow { color: var(--text-muted); }
+.mover-new { font-weight: 700; }
+
+.mover-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mover-badge.up { color: var(--success); background: var(--success-soft); }
+.mover-badge.down { color: var(--danger); background: var(--badge-up-bg); }
+.mover-badge.flat { color: var(--text-muted); background: var(--badge-flat-bg); }
+.mover-badge.new { color: var(--primary); background: var(--primary-soft); }
+
+/* Sparklines */
+.sparkline { display: block; }
+.spark-empty { color: var(--cell-empty); font-size: 12px; }
+
+/* Overview table */
+.overview-table td,
+.overview-table th {
+  vertical-align: middle;
+}
+
+.overview-table th.num,
+.overview-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-clickable { cursor: pointer; }
+
+.ov-codes { font-weight: 700; display: block; }
+.ov-cities { font-size: 11.5px; color: var(--text-muted); }
+
+/* Charts */
+.chart-card { padding-bottom: 20px; }
+
+.chart-container {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 120px;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  margin-top: 6px;
+}
+
+.chart-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.chart-two-col .card { margin: 0; }
+
+/* Segmented toggle (fare tier) */
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--seg-bg);
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-muted);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.seg-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Route stat summary */
+.stat-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.stat-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: var(--surface-2);
+}
+
+.stat-block-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.stat-block-empty {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+}
+
+.stat-grid > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stat-k {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.stat-v {
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-count {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ── Russia tab (price_monitor comparison) ─────────────────────────────── */
+
+/* Diff badges: semantic, not the movers' direction classes — here a positive
+   diff means Centrum is PRICIER than the market (bad = red). */
+.rus-diff-bad { color: var(--danger); background: var(--badge-up-bg); }
+.rus-diff-good { color: var(--success); background: var(--success-soft); }
+
+/* Competitor flight taken from the ±1-day comparison window: a small "+1" /
+   "−1" pill next to the price (readable, unlike superscript glyphs). */
+.rus-shift {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 0 5px;
+  margin-left: 5px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  vertical-align: 1px;
+  cursor: help;
+}
+
+/* The competitor cell holding the market minimum for that date. */
+.rus-min { background: var(--success-soft); }
+
+/* Date where Centrum has no flight at all (schedule gap). */
+.rus-gap {
+  color: var(--cell-empty);
+  font-style: italic;
+}
+
+.rus-cell-time {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.rus-cell-airline {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Second flight in the same cell (both -1 and +1 day exist). */
+.rus-cell-alt {
+  display: block;
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: 1px dashed var(--border);
+}
+
+.rus-offline {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.rus-offline h2 { margin: 0 0 8px; }
+
+.rus-offline p {
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+@media (max-width: 760px) {
+  .movers-grid,
+  .chart-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 14px 40px;
+  }
+  .app-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .card {
+    padding: 18px 16px 20px;
+  }
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .field {
+    min-width: 0;
+  }
+  .kpi-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mover-row {
+    grid-template-columns: 1fr auto;
+    grid-row-gap: 4px;
+  }
+  .mover-row .sparkline { display: none; }
+}

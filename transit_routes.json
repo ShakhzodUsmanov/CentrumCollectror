@@ -1,0 +1,206 @@
+[
+ {
+  "origin": "ALA",
+  "destination": "DEL"
+ },
+ {
+  "origin": "ALA",
+  "destination": "LHE"
+ },
+ {
+  "origin": "BKK",
+  "destination": "LED"
+ },
+ {
+  "origin": "BKK",
+  "destination": "OVB"
+ },
+ {
+  "origin": "BKK",
+  "destination": "SVO"
+ },
+ {
+  "origin": "BKK",
+  "destination": "TBS"
+ },
+ {
+  "origin": "BSZ",
+  "destination": "AER"
+ },
+ {
+  "origin": "BSZ",
+  "destination": "CAN"
+ },
+ {
+  "origin": "BSZ",
+  "destination": "DEL"
+ },
+ {
+  "origin": "BSZ",
+  "destination": "DXB"
+ },
+ {
+  "origin": "BSZ",
+  "destination": "DYU"
+ },
+ {
+  "origin": "BSZ",
+  "destination": "GYD"
+ },
+ {
+  "origin": "BSZ",
+  "destination": "LHE"
+ },
+ {
+  "origin": "CAN",
+  "destination": "BSZ"
+ },
+ {
+  "origin": "CAN",
+  "destination": "DYU"
+ },
+ {
+  "origin": "CAN",
+  "destination": "NQZ"
+ },
+ {
+  "origin": "CAN",
+  "destination": "OSS"
+ },
+ {
+  "origin": "CXR",
+  "destination": "SVO"
+ },
+ {
+  "origin": "DEL",
+  "destination": "ALA"
+ },
+ {
+  "origin": "DEL",
+  "destination": "BSZ"
+ },
+ {
+  "origin": "DEL",
+  "destination": "OVB"
+ },
+ {
+  "origin": "DXB",
+  "destination": "NQZ"
+ },
+ {
+  "origin": "DYU",
+  "destination": "CAN"
+ },
+ {
+  "origin": "DYU",
+  "destination": "MRV"
+ },
+ {
+  "origin": "DYU",
+  "destination": "SVO"
+ },
+ {
+  "origin": "FRA",
+  "destination": "DYU"
+ },
+ {
+  "origin": "FRA",
+  "destination": "NQZ"
+ },
+ {
+  "origin": "GYD",
+  "destination": "BSZ"
+ },
+ {
+  "origin": "GYD",
+  "destination": "CAN"
+ },
+ {
+  "origin": "GYD",
+  "destination": "DEL"
+ },
+ {
+  "origin": "GYD",
+  "destination": "HKT"
+ },
+ {
+  "origin": "GYD",
+  "destination": "ICN"
+ },
+ {
+  "origin": "GYD",
+  "destination": "NQZ"
+ },
+ {
+  "origin": "IST",
+  "destination": "DYU"
+ },
+ {
+  "origin": "IST",
+  "destination": "GRV"
+ },
+ {
+  "origin": "KUF",
+  "destination": "BSZ"
+ },
+ {
+  "origin": "KUF",
+  "destination": "LHE"
+ },
+ {
+  "origin": "LED",
+  "destination": "BKK"
+ },
+ {
+  "origin": "NQZ",
+  "destination": "DXB"
+ },
+ {
+  "origin": "NQZ",
+  "destination": "FRA"
+ },
+ {
+  "origin": "NQZ",
+  "destination": "GYD"
+ },
+ {
+  "origin": "NQZ",
+  "destination": "LHE"
+ },
+ {
+  "origin": "OSS",
+  "destination": "DEL"
+ },
+ {
+  "origin": "OVB",
+  "destination": "DEL"
+ },
+ {
+  "origin": "OVB",
+  "destination": "DXB"
+ },
+ {
+  "origin": "SCO",
+  "destination": "TAS"
+ },
+ {
+  "origin": "SKD",
+  "destination": "KJA"
+ },
+ {
+  "origin": "SVO",
+  "destination": "BKK"
+ },
+ {
+  "origin": "SVO",
+  "destination": "CXR"
+ },
+ {
+  "origin": "SVO",
+  "destination": "ICN"
+ },
+ {
+  "origin": "TAS",
+  "destination": "SCO"
+ }
+]

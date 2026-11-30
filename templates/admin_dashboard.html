@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — CentrumAir Prices</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; }
+    .card { border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    th { white-space: nowrap; background: #0d6efd; color: #fff; }
+    .stale { color: #b02a37; }
+  </style>
+  {% if batch_running %}
+  <meta http-equiv="refresh" content="10">
+  {% endif %}
+</head>
+<body>
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">⚙ Admin — CentrumAir Price Collection</h3>
+    <div>
+      <a href="/" class="btn btn-outline-secondary btn-sm">Home</a>
+      <a href="{{ url_for('admin.logout') }}" class="btn btn-outline-danger btn-sm">Log out</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="card p-3 h-100">
+        <h6 class="text-muted mb-2">System status</h6>
+        <p class="mb-1">
+          Scheduled collection:
+          {% if not auto_collect %}
+            <span class="badge bg-secondary">DISABLED — manual runs only</span>
+          {% elif paused %}
+            <span class="badge bg-warning text-dark">PAUSED</span>
+          {% else %}
+            <span class="badge bg-success">ACTIVE</span>
+          {% endif %}
+        </p>
+        <p class="mb-1">
+          Current run:
+          {% if batch_running %}
+            <span class="badge bg-info text-dark">RUNNING...</span>
+          {% else %}
+            <span class="badge bg-secondary">not running</span>
+          {% endif %}
+        </p>
+        <p class="mb-1 small text-muted">
+          Last run: {{ last_batch_started or '—' }}
+          {% if last_batch_finished %} → {{ last_batch_finished }}{% endif %}
+          {% if last_batch_status %} ({{ last_batch_status }}{% if last_batch_ok %}, succeeded: {{ last_batch_ok }}{% endif %}){% endif %}
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 h-100">
+        <h6 class="text-muted mb-2">Controls</h6>
+        <div class="d-flex flex-wrap gap-2">
+          {% if auto_collect %}
+          <form method="post" action="{{ url_for('admin.toggle_pause') }}">
+            {% if paused %}
+              <button class="btn btn-success">▶ Resume collection</button>
+            {% else %}
+              <button class="btn btn-warning">⏸ Pause collection</button>
+            {% endif %}
+          </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('admin.run_now') }}">
+            <button class="btn btn-primary" {% if batch_running %}disabled{% endif %}>⚡ Run now</button>
+          </form>
+          <a href="{{ url_for('admin.export_all') }}" class="btn btn-success">⬇ Excel for all routes</a>
+          <a href="{{ url_for('admin.export_transit') }}" class="btn btn-outline-success">⬇ Excel: connecting routes</a>
+          <form method="post" action="{{ url_for('admin.restart') }}"
+                onsubmit="return confirm('Restart the application?')">
+            <button class="btn btn-outline-danger">🔄 Restart</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if last_failed %}
+  <div class="alert alert-warning">
+    <strong>Errors from the last run ({{ last_failed|length }}):</strong>
+    <ul class="mb-0 small">
+      {% for f in last_failed[:10] %}<li>{{ f }}</li>{% endfor %}
+      {% if last_failed|length > 10 %}<li>... and {{ last_failed|length - 10 }} more</li>{% endif %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="card p-0 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Route</th>
+            <th>Dates in DB</th>
+            <th>Days with flights</th>
+            <th>Last collected</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in routes %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ r.origin }} ↔ {{ r.destination }}</strong></td>
+            <td>{{ r.row_count }}</td>
+            <td>{{ r.days_with_flights }}</td>
+            <td class="{% if not r.collected_at %}stale{% endif %}">
+              {{ r.collected_at or 'not collected yet' }}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">
+            No routes configured — add directions to routes.json
+          </td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="text-muted small mt-2">Total routes: {{ routes|length }}</p>
+
+  <h5 class="mt-4 mb-2">🔀 Connecting routes (via hub)</h5>
+  <div class="card p-0 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Route</th>
+            <th>Hub</th>
+            <th>Dates with connection</th>
+            <th>Last collected</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in transit_routes %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ r.origin }} → {{ r.destination }}</strong></td>
+            <td>{{ r.via or '—' }}</td>
+            <td>{{ r.row_count }}</td>
+            <td class="{% if not r.collected_at %}stale{% endif %}">
+              {{ r.collected_at or 'not collected yet' }}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">
+            No connecting routes configured (transit_routes.json)
+          </td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="text-muted small mt-2">Total connecting routes: {{ transit_routes|length }}</p>
+</div>
+</body>
+</html>

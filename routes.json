@@ -1,0 +1,322 @@
+[
+    {
+        "origin": "AER",
+        "destination": "SKD"
+    },
+    {
+        "origin": "AER",
+        "destination": "TAS"
+    },
+    {
+        "origin": "ALA",
+        "destination": "TAS"
+    },
+    {
+        "origin": "AYT",
+        "destination": "TAS"
+    },
+    {
+        "origin": "BKK",
+        "destination": "TAS"
+    },
+    {
+        "origin": "BSZ",
+        "destination": "TAS"
+    },
+    {
+        "origin": "BUS",
+        "destination": "TAS"
+    },
+    {
+        "origin": "CAN",
+        "destination": "TAS"
+    },
+    {
+        "origin": "CXR",
+        "destination": "TAS"
+    },
+    {
+        "origin": "DAD",
+        "destination": "TAS"
+    },
+    {
+        "origin": "DEL",
+        "destination": "TAS"
+    },
+    {
+        "origin": "DME",
+        "destination": "AZN"
+    },
+    {
+        "origin": "DME",
+        "destination": "BHK"
+    },
+    {
+        "origin": "DME",
+        "destination": "KSQ"
+    },
+    {
+        "origin": "DME",
+        "destination": "NMA"
+    },
+    {
+        "origin": "DME",
+        "destination": "SKD"
+    },
+    {
+        "origin": "DME",
+        "destination": "TMJ"
+    },
+    {
+        "origin": "DME",
+        "destination": "UGC"
+    },
+    {
+        "origin": "DXB",
+        "destination": "TAS"
+    },
+    {
+        "origin": "DYU",
+        "destination": "TAS"
+    },
+    {
+        "origin": "FEG",
+        "destination": "IST"
+    },
+    {
+        "origin": "FEG",
+        "destination": "JED"
+    },
+    {
+        "origin": "FEG",
+        "destination": "TAS"
+    },
+    {
+        "origin": "GRV",
+        "destination": "TAS"
+    },
+    {
+        "origin": "GYD",
+        "destination": "TAS"
+    },
+    {
+        "origin": "HKT",
+        "destination": "TAS"
+    },
+    {
+        "origin": "ICN",
+        "destination": "TAS"
+    },
+    {
+        "origin": "IKU",
+        "destination": "TAS"
+    },
+    {
+        "origin": "IST",
+        "destination": "SKD"
+    },
+    {
+        "origin": "IST",
+        "destination": "TAS"
+    },
+    {
+        "origin": "JED",
+        "destination": "SKD"
+    },
+    {
+        "origin": "JED",
+        "destination": "TAS"
+    },
+    {
+        "origin": "JED",
+        "destination": "TMJ"
+    },
+    {
+        "origin": "KJA",
+        "destination": "TAS"
+    },
+    {
+        "origin": "KRR",
+        "destination": "TAS"
+    },
+    {
+        "origin": "KSN",
+        "destination": "TAS"
+    },
+    {
+        "origin": "KTT",
+        "destination": "TAS"
+    },
+    {
+        "origin": "KUF",
+        "destination": "TAS"
+    },
+    {
+        "origin": "KZN",
+        "destination": "TAS"
+    },
+    {
+        "origin": "LED",
+        "destination": "TAS"
+    },
+    {
+        "origin": "LED",
+        "destination": "UGC"
+    },
+    {
+        "origin": "LHE",
+        "destination": "TAS"
+    },
+    {
+        "origin": "MED",
+        "destination": "TAS"
+    },
+    {
+        "origin": "MLE",
+        "destination": "TAS"
+    },
+    {
+        "origin": "MRV",
+        "destination": "TAS"
+    },
+    {
+        "origin": "NCU",
+        "destination": "SCO"
+    },
+    {
+        "origin": "NCU",
+        "destination": "TAS"
+    },
+    {
+        "origin": "NQZ",
+        "destination": "TAS"
+    },
+    {
+        "origin": "OMS",
+        "destination": "TAS"
+    },
+    {
+        "origin": "OSS",
+        "destination": "TAS"
+    },
+    {
+        "origin": "OVB",
+        "destination": "TAS"
+    },
+    {
+        "origin": "PQC",
+        "destination": "TAS"
+    },
+    {
+        "origin": "SKD",
+        "destination": "TAS"
+    },
+    {
+        "origin": "SKD",
+        "destination": "TLV"
+    },
+    {
+        "origin": "SVO",
+        "destination": "TAS"
+    },
+    {
+        "origin": "TAS",
+        "destination": "FRA"
+    },
+    {
+        "origin": "TAS",
+        "destination": "TZX"
+    },
+    {
+        "origin": "TAS",
+        "destination": "UGC"
+    },
+    {
+        "origin": "TAS",
+        "destination": "UUD"
+    },
+    {
+        "origin": "TAS",
+        "destination": "VVO"
+    },
+    {
+        "origin": "TBS",
+        "destination": "TAS"
+    },
+    {
+        "origin": "TAS",
+        "destination": "AKX"
+    },
+    {
+        "origin": "TAS",
+        "destination": "BHK"
+    },
+    {
+        "origin": "TAS",
+        "destination": "CEK"
+    },
+    {
+        "origin": "TAS",
+        "destination": "CMB"
+    },
+    {
+        "origin": "SKD",
+        "destination": "DWC"
+    },
+    {
+        "origin": "SKD",
+        "destination": "DXB"
+    },
+    {
+        "origin": "TAS",
+        "destination": "HYD"
+    },
+    {
+        "origin": "NMA",
+        "destination": "IST"
+    },
+    {
+        "origin": "TAS",
+        "destination": "KHI"
+    },
+    {
+        "origin": "SKD",
+        "destination": "KZN"
+    },
+    {
+        "origin": "SKD",
+        "destination": "LED"
+    },
+    {
+        "origin": "TAS",
+        "destination": "PEE"
+    },
+    {
+        "origin": "SKD",
+        "destination": "VVO"
+    },
+    {
+        "origin": "TAS",
+        "destination": "SVX"
+    },
+    {
+        "origin": "TAS",
+        "destination": "TJM"
+    },
+    {
+        "origin": "TAS",
+        "destination": "TLV"
+    },
+    {
+        "origin": "TAS",
+        "destination": "TMJ"
+    },
+    {
+        "origin": "TAS",
+        "destination": "UFA"
+    },
+    {
+        "origin": "TAS",
+        "destination": "URA"
+    }
+]
